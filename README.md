@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # class_pick
 
 A new Flutter project.
@@ -15,3 +16,7 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+# ClassPick
+ClassPick is a Flutter-based mobile application designed to randomly select students from a class. It simplifies classroom participation, ensures fair student selection, and helps teachers make quick, unbiased choices with a simple and user-friendly interface.
+>>>>>>> 65132f8669541e20c07f7f5145cd8e2c381b4626
