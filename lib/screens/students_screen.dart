@@ -208,10 +208,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
       return EmptyState(
         icon: Icons.person_add_alt_1_rounded,
         title: 'No students yet',
-        message: 'Add students to $_className to start picking at random.',
-        actionLabel: 'Add student',
-        actionIcon: Icons.person_add_alt_1_rounded,
-        onAction: _addStudent,
+        message: 'Tap "Add student" below to add students to $_className.',
       );
     }
 

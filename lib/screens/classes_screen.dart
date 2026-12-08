@@ -149,11 +149,15 @@ class _ClassesScreenState extends State<ClassesScreen> {
       appBar: AppBar(
         title: Text(widget.studentsMode ? 'Manage students' : 'Manage classes'),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _addClass,
-        icon: const Icon(Icons.add_rounded),
-        label: const Text('Add class'),
-      ),
+      // "Add class" lives only in Manage classes. Manage students opens a
+      // class and adds students inside it.
+      floatingActionButton: widget.studentsMode
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: _addClass,
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('Add class'),
+            ),
       body: ResponsiveBody(
         child: Column(
           children: [
@@ -163,7 +167,7 @@ class _ClassesScreenState extends State<ClassesScreen> {
                 child: const Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Choose a class to see and edit its students.',
+                    'Choose a class to add or edit its students.',
                     style: AppText.body,
                   ),
                 ),
@@ -211,9 +215,10 @@ class _ClassesScreenState extends State<ClassesScreen> {
       return EmptyState(
         icon: Icons.school_rounded,
         title: 'No classes yet',
-        message: 'Add your first class, then add its students.',
-        actionLabel: 'Add class',
-        onAction: _addClass,
+        message: widget.studentsMode
+            ? 'First add a class from "Manage classes", then come back '
+                'here to add its students.'
+            : 'Tap "Add class" below to create your first class.',
       );
     }
 

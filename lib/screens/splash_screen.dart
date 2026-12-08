@@ -9,7 +9,7 @@ import '../widgets/app_logo.dart';
 import '../widgets/custom_button.dart';
 import 'home_screen.dart';
 
-/// Shown on every launch. Stays for about 1.3 seconds and only moves on once
+/// Shown on every launch. Stays for about 3 seconds and only moves on once
 /// the database is ready.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -30,7 +30,7 @@ class _SplashScreenState extends State<SplashScreen>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 900),
+      duration: const Duration(milliseconds: 1400),
     );
     final curved = CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic);
     _fade = curved;
@@ -47,7 +47,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   Future<void> _boot() async {
     final minimumDuration = Future<void>.delayed(
-      const Duration(milliseconds: 1300),
+      const Duration(milliseconds: 3000),
     );
     String? error;
     try {
